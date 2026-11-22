@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import background from "@/components/ui/GridBackground.module.css";
+import { blackFridayCopy, isBlackFridayActive } from "@/content/black-friday";
 import type { Dictionary } from "@/content/i18n/types";
 import { site } from "@/content/site";
 import { contactDelivery } from "@/lib/contact-delivery";
@@ -34,7 +35,14 @@ export function ContactPage({ locale, copy }: { locale: Locale; copy: Dictionary
       </section>
       <Container className="grid gap-12 py-section text-center lg:grid-cols-[1fr_1.4fr] lg:gap-24 lg:text-left">
         <div className="min-w-0 lg:order-2">
-          <ContactForm key={locale} copy={copy.form} action={submitContact.bind(null, locale)} permalink={localizedPath("contact", locale)} deliveryAvailable={contactDelivery.isAvailable()} />
+          <ContactForm
+            key={locale}
+            copy={copy.form}
+            action={submitContact.bind(null, locale)}
+            permalink={localizedPath("contact", locale)}
+            deliveryAvailable={contactDelivery.isAvailable()}
+            blackFridayMessage={isBlackFridayActive() ? blackFridayCopy[locale].message : undefined}
+          />
         </div>
         <section aria-labelledby="contact-details-title" className="lg:order-1">
           <h2 id="contact-details-title" className="text-subheading font-bold">{copy.details.title}</h2>

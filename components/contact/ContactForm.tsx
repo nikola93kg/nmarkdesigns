@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { localizedPath } from "@/lib/routes";
+import { blackFriday } from "@/content/black-friday";
 import { consentCopy } from "@/content/consent";
 import Script from "next/script";
 import { ArrowUpRight } from "lucide-react";
@@ -17,6 +18,7 @@ interface ContactFormProps {
   action: (state: ContactFormState, data: FormData) => Promise<ContactFormState>;
   permalink: string;
   deliveryAvailable: boolean;
+  blackFridayMessage?: string;
 }
 
 const inputClass =
@@ -77,7 +79,7 @@ const serviceMessages: Record<string, { sr: string; en: string }> = {
   },
 };
 
-export function ContactForm({ copy, action, permalink, deliveryAvailable }: ContactFormProps) {
+export function ContactForm({ copy, action, permalink, deliveryAvailable, blackFridayMessage }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(action, initialContactState, permalink);
   const [values, setValues] = useState(state.values);
   const formRef = useRef<HTMLFormElement>(null);
@@ -114,19 +116,20 @@ export function ContactForm({ copy, action, permalink, deliveryAvailable }: Cont
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get("service");
-    if (!serviceParam) return;
+    const campaignMessage = params.get("campaign") === blackFriday.id ? blackFridayMessage : undefined;
+    if (!serviceParam && !campaignMessage) return;
 
     const timer = setTimeout(() => {
       setSelectedService(serviceParam);
       setValues((current) => {
         if (current.message.trim().length > 0) return current;
-        const starter = serviceMessages[serviceParam]?.[locale];
+        const starter = campaignMessage ?? (serviceParam ? serviceMessages[serviceParam]?.[locale] : undefined);
         return starter ? { ...current, message: starter } : current;
       });
     }, 0);
 
     return () => clearTimeout(timer);
-  }, [locale]);
+  }, [locale, blackFridayMessage]);
 
   function handleFieldFocus() {
     if (!hasFiredFormStartRef.current) {

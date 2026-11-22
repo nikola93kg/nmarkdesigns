@@ -1,0 +1,26 @@
+.discount {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .discount {
+    animation: discount-enter 800ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+}
+
+@keyframes discount-enter {
+  from {
+    color: var(--color-on-brand);
+    transform: translateY(0.18em) scale(0.92);
+  }
+
+  55% {
+    color: var(--color-accent);
+    transform: translateY(0) scale(1.06);
+  }
+
+  to {
+    color: var(--color-accent);
+    transform: none;
+  }
+}

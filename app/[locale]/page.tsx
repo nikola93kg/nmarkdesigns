@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { BlackFridayBanner } from "@/components/home/BlackFridayBanner";
 import { CTA } from "@/components/home/CTA";
 import { FAQ } from "@/components/home/FAQ";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
@@ -41,6 +42,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <JsonLd data={siteSchema(locale, copy)} />
       <WebMcpTools locale={locale} pages={{ sr, en }} />
+      <BlackFridayBanner locale={locale} />
       <Hero locale={locale} copy={copy} />
       <FeaturedProjects locale={locale} copy={copy} />
       <Services locale={locale} copy={copy.home.services} />
