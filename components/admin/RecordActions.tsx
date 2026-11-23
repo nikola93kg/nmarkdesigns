@@ -19,7 +19,7 @@ export function RecordActions({ locale, kind, id, status, note = "", notificatio
       const response = await fetch(endpoint + suffix, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const result = await response.json() as { code?: string };
       if (!response.ok) throw new Error(result.code ?? "UNAVAILABLE");
-      if (method === "DELETE") router.push(`/admin/${locale}/${kind === "lead" ? "leads" : "conversations"}/`);
+      if (method === "DELETE") router.push(`/admin/${locale}/ai-assistant/${kind === "lead" ? "leads" : "conversations"}/`);
       else { setFeedback("saved"); setRetry(false); router.refresh(); }
     } catch (error) { setFeedback(error instanceof Error ? error.message : "UNAVAILABLE"); }
     finally { locked.current = false; setBusy(false); }

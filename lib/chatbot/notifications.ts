@@ -36,7 +36,7 @@ export function notificationMessage(lead: Lead, from: string, recipient: string)
       `Budget: ${line(lead.budgetRange)}`, `Timeframe: ${line(lead.timeframe)}`, `Preferred contact: ${lead.preferredContactMethod}`,
       "", "Project description (reviewed by visitor, no AI additions):", line(lead.projectDescription),
       "", `Contact consent: ${lead.consentVersion} / ${lead.privacyConsentAt.toISOString()}`,
-      ...(adminOrigin ? ["", `Admin (sign-in required): ${adminOrigin}/admin/${lead.locale}/leads/${lead.id}/`, `Transcript (sign-in required): ${adminOrigin}/admin/${lead.locale}/conversations/${lead.sessionId}/`] : []),
+      ...(adminOrigin ? ["", `Admin (sign-in required): ${adminOrigin}/admin/${lead.locale}/ai-assistant/leads/${lead.id}/`, `Transcript (sign-in required): ${adminOrigin}/admin/${lead.locale}/ai-assistant/conversations/${lead.sessionId}/`] : []),
     ].join("\n"),
     disableFileAccess: true, disableUrlAccess: true,
   };

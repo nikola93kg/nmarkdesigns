@@ -18,7 +18,11 @@ test("anonymous, expired, forged and other-email sessions cannot access any admi
   for (const path of ["/api/admin/metrics/", "/api/admin/conversations/", `/api/admin/conversations/${id}/`, "/api/admin/leads/", `/api/admin/leads/${id}/`]) {
     const response = await request.get(path); expect(response.status()).toBe(401); expect(response.headers()["cache-control"]).toContain("no-store"); expect(response.headers()["x-robots-tag"]).toContain("noindex");
   }
-  const privatePage = await request.get("/admin/sr/", { maxRedirects: 0 }); expect(privatePage.status()).toBe(307); expect(privatePage.headers().location).toContain("/admin/sr/login/");
+  for (const path of ["/admin/sr/ai-assistant/", "/admin/sr/ai-assistant/conversations/", "/admin/sr/ai-assistant/leads/"]) {
+    const privatePage = await request.get(path, { maxRedirects: 0 });
+    expect(privatePage.status()).toBe(307);
+    expect(privatePage.headers().location).toContain("/admin/sr/login/");
+  }
   for (const [email, expired] of [["other@example.test", false], [ownerEmail, true]] as const) {
     const client = await api(playwright, email, expired); expect((await client.get("/api/admin/metrics/")).status()).toBe(401); await client.dispose();
   }

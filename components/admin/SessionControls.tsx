@@ -21,7 +21,7 @@ export function LoginForm({ locale, initialSent, initialError }: { locale: Local
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (state === "busy") return;
     const email = String(new FormData(event.currentTarget).get("email") ?? "").trim(); setState("busy");
-    try { await action("signin/nodemailer", { email, callbackUrl: `/admin/${locale}/` }); setState("sent"); }
+    try { await action("signin/nodemailer", { email, callbackUrl: `/admin/${locale}/ai-assistant/` }); setState("sent"); }
     catch { setState("error"); }
   }
   return <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-5">
@@ -42,10 +42,48 @@ export function LoginForm({ locale, initialSent, initialError }: { locale: Local
 }
 export function SignOut({ locale }: { locale: Locale }) {
   const [busy, setBusy] = useState(false); const [error, setError] = useState(false); const copy = adminCopy[locale];
-  return <div><button disabled={busy} className="min-h-11 text-small underline underline-offset-4 disabled:opacity-50" onClick={async () => { setBusy(true); try { await action("signout", { callbackUrl: `/admin/${locale}/login/` }); window.location.replace(`${window.location.origin}/admin/${locale}/login/`); } catch { setError(true); setBusy(false); } }}>{busy ? copy.loading : copy.signOut}</button>{error && <p role="alert" className="text-small">{copy.error}</p>}</div>;
+  return <div className="flex items-center gap-3"><button disabled={busy} className="inline-flex min-h-11 items-center text-small font-medium text-on-brand underline underline-offset-4 transition-colors hover:text-accent disabled:opacity-50" onClick={async () => { setBusy(true); try { await action("signout", { callbackUrl: `/admin/${locale}/login/` }); window.location.replace(`${window.location.origin}/admin/${locale}/login/`); } catch { setError(true); setBusy(false); } }}>{busy ? copy.loading : copy.signOut}</button>{error && <p role="alert" className="text-small text-on-brand">{copy.error}</p>}</div>;
 }
 
 export function AdminLanguageSwitch({ locale }: { locale: Locale }) {
   const pathname = usePathname(); const target = locale === "sr" ? "en" : "sr";
-  return <Link href={pathname.replace(/^\/admin\/(sr|en)(\/|$)/, `/admin/${target}$2`)} className="ml-auto min-h-11 py-3" aria-label={adminCopy[locale].language}>{target.toUpperCase()}</Link>;
+  return (
+    <Link
+      href={pathname.replace(/^\/admin\/(sr|en)(\/|$)/, `/admin/${target}$2`)}
+      aria-label={adminCopy[locale].language}
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control border border-border-inverse px-3 text-xs font-semibold text-on-brand transition-colors hover:bg-brand-hover"
+    >
+      {target.toUpperCase()}
+    </Link>
+  );
+}
+
+export function AiAssistantNav({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+  const copy = adminCopy[locale];
+  const base = `/admin/${locale}/ai-assistant/`;
+  const items = [
+    { href: base, label: copy.overview, active: pathname === base || pathname === base.slice(0, -1) },
+    { href: `${base}conversations/`, label: copy.conversations, active: pathname.startsWith(`${base}conversations`) },
+    { href: `${base}leads/`, label: copy.leads, active: pathname.startsWith(`${base}leads`) },
+  ];
+
+  return (
+    <nav aria-label={copy.aiAssistantTitle} className="flex flex-wrap gap-x-6 border-b border-border text-small font-semibold">
+      {items.map(({ href, label, active }) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={active ? "page" : undefined}
+          className={`inline-flex min-h-11 items-center border-b-2 py-3 transition-colors ${
+            active
+              ? "border-brand text-brand"
+              : "border-transparent text-muted hover:border-border hover:text-brand"
+          }`}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
 }

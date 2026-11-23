@@ -12,7 +12,7 @@ import { requireOwner } from "@/lib/chatbot/admin/access";
 export default async function Login({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params; if (!isLocale(locale)) notFound(); const copy = adminCopy[locale]; const query = await searchParams; const ready = adminReady();
   let signedIn = false; if (ready) { try { await requireOwner(); signedIn = true; } catch { /* Show login, never private data. */ } }
-  if (signedIn) redirect(`/admin/${locale}/`);
+  if (signedIn) redirect(`/admin/${locale}/ai-assistant/`);
 
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-brand py-12 sm:py-16">
@@ -75,7 +75,7 @@ export default async function Login({ params, searchParams }: { params: Promise<
           <div className="px-6 py-7 sm:px-8 sm:py-8">
             <div className="inline-flex items-center gap-2 rounded-control bg-accent-soft px-3 py-1 text-xs font-semibold text-brand">
               <Lock aria-hidden="true" className="size-3.5 text-focus" />
-              <span>NMark Assistant</span>
+              <span>{copy.aiAssistantTitle}</span>
             </div>
 
             <h1 id="admin-login-title" className="mt-4 text-2xl font-bold tracking-tight text-brand sm:text-[1.75rem]">
@@ -96,11 +96,11 @@ export default async function Login({ params, searchParams }: { params: Promise<
 
           <div className="flex items-center justify-between gap-4 border-t border-border bg-surface-muted/70 px-6 py-3.5 text-small sm:px-8">
             <Link
-              href={`/${locale}/`}
+              href={`/admin/${locale}/`}
               className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink transition-colors hover:text-brand"
             >
               <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-              <span>{copy.backToSite}</span>
+              <span>{copy.backToPortal}</span>
             </Link>
             <span className="text-xs font-medium text-muted" translate="no">
               nmarkdesigns.com

@@ -7,7 +7,7 @@ import { conversations } from "@/lib/chatbot/admin/queries";
 import { listFilters } from "@/lib/chatbot/admin/contracts";
 import { AdminDate, DateFilters, FilterActions, Pagination } from "@/components/admin/Shared";
 export default async function Conversations({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { locale } = await params; if (!isLocale(locale)) notFound(); await requireOwnerPage(locale); const copy = adminCopy[locale]; const path = `/admin/${locale}/conversations/`;
+  const { locale } = await params; if (!isLocale(locale)) notFound(); await requireOwnerPage(locale); const copy = adminCopy[locale]; const path = `/admin/${locale}/ai-assistant/conversations/`;
   const query = Object.fromEntries(Object.entries(await searchParams).filter(([, v]) => Boolean(v))); const parsed = listFilters.safeParse(query);
   if (!parsed.success) return <p>{copy.errors.INVALID_INPUT} <Link href={path}>{copy.reset}</Link></p>;
   const filters = parsed.data; const data = await conversations(filters);

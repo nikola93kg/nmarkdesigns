@@ -9,7 +9,7 @@ import { leadFilters } from "@/lib/chatbot/admin/contracts";
 import { leadStatuses } from "@/lib/chatbot/lead-contracts";
 import { AdminDate, DateFilters, FilterActions, Pagination, Status } from "@/components/admin/Shared";
 export default async function Leads({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { locale } = await params; if (!isLocale(locale)) notFound(); await requireOwnerPage(locale); const copy = adminCopy[locale]; const path = `/admin/${locale}/leads/`;
+  const { locale } = await params; if (!isLocale(locale)) notFound(); await requireOwnerPage(locale); const copy = adminCopy[locale]; const path = `/admin/${locale}/ai-assistant/leads/`;
   const parsed = leadFilters.safeParse(Object.fromEntries(Object.entries(await searchParams).filter(([, v]) => Boolean(v))));
   if (!parsed.success) return <p>{copy.errors.INVALID_INPUT} <Link href={path}>{copy.reset}</Link></p>;
   const filters = parsed.data; const data = await leads(filters);
