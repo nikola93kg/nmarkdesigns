@@ -40,6 +40,15 @@ test("admin entry preserves the public origin, serves the public portal, and pro
     expect(protectedResponse.headers().location).toContain(`/admin/${locale}/login/`);
   }
 
+  for (const icon of [
+    "/admin-portal/client-hub.webp",
+    "/admin-portal/pass-vault.webp",
+    "/admin-portal/ai-assistant-admin.webp",
+  ]) {
+    const asset = await request.get(icon, { maxRedirects: 0 });
+    expect(asset.status()).toBe(200);
+  }
+
   const login = await request.get("/admin/sr/login/");
   expect(login.status()).toBe(200);
   expect(await login.text()).toContain("Admin prijava");

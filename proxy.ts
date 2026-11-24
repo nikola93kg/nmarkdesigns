@@ -163,7 +163,7 @@ export function proxy(request: NextRequest) {
     /^\/(?:sr|en)\/index\.md$/.test(path) ||
     path === "/mcp" ||
     path === "/.well-known/mcp/server-card.json" ||
-    /^\/(?:about|blog|images|projects|logo)\//.test(path) ||
+    /^\/(?:about|admin-portal|blog|images|projects|logo)\//.test(path) ||
     /^\/(?:apple-icon\.png|icon\.png|favicon\.ico|manifest\.webmanifest|web-app-manifest-\d+x\d+\.png)$/.test(path)
   ) {
     return protect(addSecurityHeaders(NextResponse.next()));

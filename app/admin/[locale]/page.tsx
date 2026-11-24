@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bot, LayoutGrid, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { adminCopy } from "@/content/chatbot/admin-copy";
 import { isLocale, locales } from "@/lib/i18n";
@@ -13,12 +13,12 @@ export default async function AdminPortal({ params }: { params: Promise<{ locale
   const { clientHub, passVault, aiAssistant } = copy.portalServices;
 
   const externalServices = [
-    { key: "client-hub", href: "https://clients.nmarkdesigns.com", icon: Users, ...clientHub },
-    { key: "pass-vault", href: "https://vault.nmarkdesigns.com", icon: ShieldCheck, ...passVault },
+    { key: "client-hub", href: "https://clients.nmarkdesigns.com", iconSrc: "/admin-portal/client-hub.webp", ...clientHub },
+    { key: "pass-vault", href: "https://vault.nmarkdesigns.com", iconSrc: "/admin-portal/pass-vault.webp", ...passVault },
   ] as const;
 
   const cardClass =
-    "group flex h-full w-full min-w-0 flex-col items-center rounded-card border border-white/55 bg-surface/85 p-6 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_40px_-18px_rgba(8,0,20,0.55)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-white hover:bg-surface/95 hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_20px_44px_-16px_rgba(17,0,36,0.65)]";
+    "group flex h-full w-full min-w-0 flex-col items-center rounded-card border border-white/55 bg-surface/85 px-6 pt-4 pb-6 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_40px_-18px_rgba(8,0,20,0.55)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-white hover:bg-surface/95 hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_20px_44px_-16px_rgba(17,0,36,0.65)]";
 
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-brand py-12 text-on-brand sm:py-16 [&_a:focus-visible]:outline-accent">
@@ -78,11 +78,7 @@ export default async function AdminPortal({ params }: { params: Promise<{ locale
 
           <div className="px-6 py-8 sm:px-10 sm:py-10">
             <div className="mx-auto max-w-xl text-center">
-              <div className="mx-auto inline-flex size-12 items-center justify-center rounded-card border border-white/15 bg-white/10 text-accent">
-                <LayoutGrid aria-hidden="true" className="size-6" />
-              </div>
-
-              <h1 id="admin-portal-title" className="mt-4 text-2xl font-bold tracking-tight text-on-brand sm:text-3xl">
+              <h1 id="admin-portal-title" className="text-2xl font-bold tracking-tight text-on-brand sm:text-3xl">
                 {copy.title}
               </h1>
               <p className="mt-1.5 text-small font-medium text-accent" translate="no">
@@ -94,17 +90,22 @@ export default async function AdminPortal({ params }: { params: Promise<{ locale
             </div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
-              {externalServices.map(({ key, href, icon: Icon, name, description }) => (
+              {externalServices.map(({ key, href, iconSrc, name, description }) => (
                 <article key={key} className="flex min-w-0">
                   <a
                     href={href}
                     rel="noopener noreferrer"
                     className={cardClass}
                   >
-                    <div className="inline-flex size-12 items-center justify-center rounded-control bg-accent-soft text-focus transition-colors group-hover:bg-brand group-hover:text-on-brand">
-                      <Icon aria-hidden="true" className="size-5" />
-                    </div>
-                    <h2 className="mt-4 text-body font-semibold text-brand">{name}</h2>
+                    <Image
+                      src={iconSrc}
+                      alt=""
+                      width={1254}
+                      height={1254}
+                      sizes="(min-width: 640px) 144px, 128px"
+                      className="size-32 object-contain transition-transform group-hover:scale-105 sm:size-36"
+                    />
+                    <h2 className="mt-1 text-body font-semibold text-brand">{name}</h2>
                     <p className="mt-2.5 flex-1 text-small leading-relaxed text-ink">
                       {description}
                     </p>
@@ -122,10 +123,15 @@ export default async function AdminPortal({ params }: { params: Promise<{ locale
                   href={`/admin/${locale}/login/`}
                   className={cardClass}
                 >
-                  <div className="inline-flex size-12 items-center justify-center rounded-control bg-brand text-on-brand transition-colors group-hover:bg-focus">
-                    <Bot aria-hidden="true" className="size-5" />
-                  </div>
-                  <h2 className="mt-4 text-body font-semibold text-brand">{aiAssistant.name}</h2>
+                  <Image
+                    src="/admin-portal/ai-assistant-admin.webp"
+                    alt=""
+                    width={1254}
+                    height={1254}
+                    sizes="(min-width: 640px) 144px, 128px"
+                    className="size-32 object-contain transition-transform group-hover:scale-105 sm:size-36"
+                  />
+                  <h2 className="mt-1 text-body font-semibold text-brand">{aiAssistant.name}</h2>
                   <p className="mt-2.5 flex-1 text-small leading-relaxed text-ink">
                     {aiAssistant.description}
                   </p>
