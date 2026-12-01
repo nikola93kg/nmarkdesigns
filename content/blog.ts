@@ -147,6 +147,27 @@ export interface LocalizedBlogPost {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    id: "vibe-coding-produkcija-2026",
+    slug: "vibe-coding-lovable-bolt-sajt-produkcija-2026",
+    publishedOn: "2026-12-01",
+    title: {
+      sr: "Vibe coding (Lovable, Bolt, v0): zašto AI sajt „za vikend“ često puca u produkciji",
+      en: "Vibe Coding (Lovable, Bolt, v0): Why a Weekend AI Website Fails in Production",
+    },
+    seoTitle: {
+      sr: "Vibe coding (Lovable, Bolt, v0): SEO, bezbednost i produkcija",
+      en: "Vibe Coding (Lovable, Bolt, v0): SEO, Security & Production",
+    },
+    description: {
+      sr: "Napravili ste sajt ili MVP u Lovable-u, Bolt-u ili v0? Saznajte gde vibe coding puca u produkciji — bezbednost, RLS, JavaScript SEO, troškovi i kada vredi dorada.",
+      en: "Built a site or MVP with Lovable, Bolt.new or v0? See where vibe coding breaks in production — security, RLS, JavaScript SEO, costs, and when to harden or rebuild.",
+    },
+    excerpt: {
+      sr: "Vibe coding ubrzava put do prvog prototipa, ali „radi u preview-u“ nije isto što i bezbedan, brz i vidljiv sajt za prave klijente. Evo šta treba proveriti pre objave.",
+      en: "Vibe coding gets you to a clickable prototype fast, but working in preview is not the same as a secure, crawlable site for real customers. Here is what to verify before launch.",
+    },
+  },
+  {
     id: "ai-business-check-2026",
     slug: "da-li-ai-moze-da-pronadje-vas-biznis",
     publishedOn: "2026-11-17",
