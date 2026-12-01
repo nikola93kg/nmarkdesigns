@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="820" viewBox="0 0 1920 820">
+  <rect width="1920" height="820" fill="#110024"/>
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#493956" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="960" width="960" height="820" fill="url(#grid)" opacity=".4"/>
+  <!-- Panel 1: Prompt prototype -->
+  <g transform="translate(1056 124)">
+    <rect x="-24" y="-24" width="276" height="304" rx="6" fill="#110024" stroke="#493956" stroke-width="2"/>
+    <path d="M0 16H172" stroke="#ab7eff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 58H216M0 84H168" stroke="#d5cde0" stroke-width="5" stroke-linecap="round"/>
+    <rect y="120" width="224" height="124" rx="4" fill="#1b0933" stroke="#493956" stroke-width="2"/>
+    <path d="M20 152H144M20 180H194M20 206H122" stroke="#9c89b5" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Panel 2: Production hardening gate (highlighted) -->
+  <g transform="translate(1360 250)">
+    <rect x="-24" y="-24" width="284" height="332" rx="6" fill="#2b1642" stroke="#ab7eff" stroke-width="2"/>
+    <path d="M0 12H164" stroke="#ab7eff" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(0 48)">
+      <rect width="236" height="62" rx="4" fill="#110024" stroke="#493956" stroke-width="1.5"/>
+      <path d="M18 31H152" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="m194 31 6 6 12-13" fill="none" stroke="#ab7eff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(0 126)">
+      <rect width="236" height="62" rx="4" fill="#110024" stroke="#493956" stroke-width="1.5"/>
+      <path d="M18 31H136" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="m194 31 6 6 12-13" fill="none" stroke="#ab7eff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(0 204)">
+      <rect width="236" height="62" rx="4" fill="#110024" stroke="#493956" stroke-width="1.5"/>
+      <path d="M18 31H168" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="m194 31 6 6 12-13" fill="none" stroke="#ab7eff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <!-- Panel 3: Live release -->
+  <g transform="translate(1668 386)">
+    <rect x="-24" y="-24" width="256" height="296" rx="6" fill="#110024" stroke="#493956" stroke-width="2"/>
+    <path d="M0 12H144" stroke="#ab7eff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 58H196M0 86H164M0 114H184" stroke="#d5cde0" stroke-width="5" stroke-linecap="round"/>
+    <rect y="168" width="124" height="36" rx="4" fill="#8253c6"/>
+    <path d="M22 186H102" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M1316 254h16m-6-6 6 6-6 6M1628 390h16m-6-6 6 6-6 6" fill="none" stroke="#ab7eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
