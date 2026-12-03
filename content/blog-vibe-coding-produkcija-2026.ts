@@ -542,11 +542,11 @@ export const vibeCodingProduction2026 = {
     height: 820,
     position: "70% center",
   },
-  width: 1600,
-  height: 1000,
+  width: 1024,
+  height: 576,
   alt: {
-    sr: "Šematski prikaz prelaza iz vibe-coded prototipa kroz provere bezbednosti (RLS/Auth), SEO renderovanja (SSR/SEO) i deploy-a do produkcijskog sajta.",
-    en: "A schematic workflow moving from a vibe-coded prototype through security (RLS/Auth), rendering (SSR/SEO), and deployment gates to a production website.",
+    sr: "Ilustracija prelaza iz brzog vikend AI prototipa na laptopu sa čekiranim beleškama ka napuklom produkcijskom prozoru sa upozorenjima za bagove, API, bezbednost, brzinu i bazu.",
+    en: "Illustration contrasting a quick weekend AI prototype on a laptop with checked sticky notes against a cracked production browser window surrounded by bug, API, security, performance, and database warning icons.",
   },
   caption: {
     sr: "Brz AI prototip je prvi korak; bezbednost, renderovanje za SEO i stabilan deploy čine razliku između demo verzije i produkcijskog sajta.",
