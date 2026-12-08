@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="820" viewBox="0 0 1920 820">
+  <rect width="1920" height="820" fill="#110024"/>
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#493956" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="960" width="960" height="820" fill="url(#grid)" opacity=".4"/>
+  <!-- Panel 1: Ephemeral social phone feed -->
+  <g transform="translate(1036 144)">
+    <rect x="-20" y="-20" width="236" height="396" rx="18" fill="#110024" stroke="#493956" stroke-width="2"/>
+    <rect x="64" y="-4" width="68" height="8" rx="4" fill="#493956"/>
+    <rect x="4" y="24" width="188" height="196" rx="8" fill="#1b0933" stroke="#493956" stroke-width="1.5"/>
+    <circle cx="98" cy="122" r="24" fill="#2b1642" stroke="#9c89b5" stroke-width="2"/>
+    <path d="M91 112l18 10-18 10z" fill="#9c89b5"/>
+    <path d="M12 246h136M12 272h104" stroke="#9c89b5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="28" cy="322" r="10" fill="none" stroke="#9c89b5" stroke-width="2"/>
+    <circle cx="64" cy="322" r="10" fill="none" stroke="#9c89b5" stroke-width="2"/>
+    <rect x="96" y="310" width="88" height="24" rx="12" fill="#1b0933" stroke="#493956" stroke-width="1.5"/>
+  </g>
+  <!-- Transition arrow -->
+  <path d="M1274 332h44m-10-10 10 10-10 10" fill="none" stroke="#ab7eff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Panel 2: Owned, structured, AI-discoverable website -->
+  <g transform="translate(1352 168)">
+    <rect x="-24" y="-24" width="504" height="440" rx="8" fill="#1b0933" stroke="#ab7eff" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="5" fill="#493956"/>
+    <circle cx="18" cy="-2" r="5" fill="#493956"/>
+    <circle cx="36" cy="-2" r="5" fill="#493956"/>
+    <rect x="64" y="-10" width="248" height="16" rx="8" fill="#110024" stroke="#493956" stroke-width="1.5"/>
+    <!-- Hero summary block -->
+    <path d="M0 44h230" stroke="#ab7eff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M0 78h340M0 104h290" stroke="#d5cde0" stroke-width="5" stroke-linecap="round"/>
+    <rect y="132" width="136" height="36" rx="4" fill="#8253c6"/>
+    <path d="M24 150h88" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <!-- 3 structured service / pricing cards with checkmarks -->
+    <g transform="translate(0 202)">
+      <rect width="144" height="176" rx="6" fill="#110024" stroke="#493956" stroke-width="1.5"/>
+      <path d="M18 30h72" stroke="#ab7eff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M18 62h104M18 86h88M18 110h96" stroke="#9c89b5" stroke-width="4" stroke-linecap="round"/>
+      <path d="m18 144 6 6 12-13" fill="none" stroke="#ab7eff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(156 202)">
+      <rect width="144" height="176" rx="6" fill="#2b1642" stroke="#ab7eff" stroke-width="1.5"/>
+      <path d="M18 30h84" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M18 62h104M18 86h94M18 110h86" stroke="#d5cde0" stroke-width="4" stroke-linecap="round"/>
+      <path d="m18 144 6 6 12-13" fill="none" stroke="#ab7eff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(312 202)">
+      <rect width="144" height="176" rx="6" fill="#110024" stroke="#493956" stroke-width="1.5"/>
+      <path d="M18 30h68" stroke="#ab7eff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M18 62h104M18 86h82M18 110h98" stroke="#9c89b5" stroke-width="4" stroke-linecap="round"/>
+      <path d="m18 144 6 6 12-13" fill="none" stroke="#ab7eff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

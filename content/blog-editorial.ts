@@ -10,6 +10,7 @@ import { seoAeoGeo2026 } from "@/content/blog-seo-aeo-geo-2026";
 import { redesignSigns2026 } from "@/content/blog-redesign-signs-2026";
 import { aiBusinessCheck2026 } from "@/content/blog-ai-business-check-2026";
 import { vibeCodingProduction2026 } from "@/content/blog-vibe-coding-produkcija-2026";
+import { instagramTiktokVsWebsite2027 } from "@/content/blog-instagram-tiktok-vs-sajt-2027";
 
 export interface Editorial {
   image: string;
@@ -93,6 +94,7 @@ export const blogLabels = {
 } as const;
 
 export const blogEditorial: Record<string, Editorial> = {
+  "instagram-tiktok-vs-sajt-2027": instagramTiktokVsWebsite2027,
   "vibe-coding-produkcija-2026": vibeCodingProduction2026,
   "ai-business-check-2026": aiBusinessCheck2026,
   "redesign-signs-2026": redesignSigns2026,

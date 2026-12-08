@@ -147,6 +147,27 @@ export interface LocalizedBlogPost {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    id: "instagram-tiktok-vs-sajt-2027",
+    slug: "sajt-vs-instagram-tiktok-ai-pretraga-2027",
+    publishedOn: "2026-12-08",
+    title: {
+      sr: "„Šta će mi sajt, imam Instagram i TikTok?“ — zašto vas AI i ozbiljni kupci u 2027. uopšte ne vide",
+      en: "“I Already Have Instagram & TikTok, Why Do I Need a Website?” — The 2027 AI Search Reality",
+    },
+    seoTitle: {
+      sr: "Sajt ili Instagram i TikTok u 2027: SEO, AI pretraga i upiti",
+      en: "Website vs. Instagram & TikTok in 2027: AI Search & Leads",
+    },
+    description: {
+      sr: "Dobijate upite preko Instagrama i TikToka i pitate se šta će vam sajt? Saznajte zašto profili gube AI preporuke, ozbiljne kupce i kontrolu u 2027.",
+      en: "Getting leads on Instagram and TikTok and wondering why you need a website? Learn why social-only businesses miss AI recommendations, high-intent buyers, and control in 2027.",
+    },
+    excerpt: {
+      sr: "Google može da indeksira javne Instagram Reels objave, ali profil bez sajta i dalje ostaje bez jasne ponude, cena i preporuka u AI pretrazi. Evo šta donosi sopstveni sajt u 2027.",
+      en: "Google can index public Instagram Reels, yet a social profile alone lacks structured pricing, service pages, and AI search authority. Here is why an owned website wins serious buyers in 2027.",
+    },
+  },
+  {
     id: "vibe-coding-produkcija-2026",
     slug: "vibe-coding-lovable-bolt-sajt-produkcija-2026",
     publishedOn: "2026-12-01",
