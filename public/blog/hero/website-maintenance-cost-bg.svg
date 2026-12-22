@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="820" viewBox="0 0 1920 820">
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#493956"/>
+    </pattern>
+    <g id="month">
+      <rect width="96" height="80" rx="8" fill="#2b1642" stroke="#9c89b5" stroke-width="2"/>
+      <path d="m32 39 11 11 23-24" stroke="#ab7eff" fill="none" stroke-width="5"/>
+    </g>
+    <g id="row">
+      <use href="#month"/><use href="#month" x="116"/><use href="#month" x="232"/><use href="#month" x="348"/>
+    </g>
+    <g id="item" stroke-width="5">
+      <path d="M0 0h82" stroke="#9c89b5"/><path d="M124 0h38" stroke="#d5cde0"/>
+    </g>
+  </defs>
+  <rect width="1920" height="820" fill="#110024"/>
+  <rect x="880" width="1040" height="820" fill="url(#grid)" opacity=".4"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(1060 158)">
+      <rect width="524" height="440" rx="20" fill="#1b0933" stroke="#ab7eff" stroke-width="3"/>
+      <path d="M0 86h524" stroke="#9c89b5" stroke-width="2"/>
+      <path d="M65-24v62M164-24v62M263-24v62M362-24v62M461-24v62" stroke="#d5cde0" stroke-width="14"/>
+      <use href="#row" x="40" y="124"/><use href="#row" x="40" y="222"/><use href="#row" x="40" y="320"/>
+    </g>
+    <g transform="translate(1536 308) rotate(7 121 200)">
+      <path d="M0 0h240v376l-20-16-20 16-20-16-20 16-20-16-20 16-20-16-20 16-20-16-20 16-20-16-20 16Z" fill="#110024" stroke="#ab7eff" stroke-width="3"/>
+      <path d="M39 46h106" stroke="#ab7eff" stroke-width="9"/>
+      <use href="#item" x="39" y="108"/><use href="#item" x="39" y="150"/>
+      <use href="#item" x="39" y="192"/><use href="#item" x="39" y="234"/>
+      <path d="M39 271h162" stroke="#9c89b5" stroke-width="2" stroke-dasharray="6 7"/>
+      <path d="M122 308h79" stroke="#d5cde0" stroke-width="10"/>
+    </g>
+  </g>
+</svg>

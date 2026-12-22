@@ -585,6 +585,7 @@ const sr = {
     maintenance: {
       eyebrow: "Kontinuirana podrška",
       title: "Hosting i tehničko održavanje sajta",
+      guideAction: "Izračunajte godišnji trošak održavanja sajta",
       description: "Hosting obezbeđuje server i osnovnu dostupnost sajta. Tehničko održavanje obuhvata ažuriranja, bezbednosne provere i proveru rezervnih kopija gde je podržana. Obim rada i odziv zavise od odabranog plana i dogovora.",
       notice: "Usluge održavanja su opcione i ugovaraju se po želji klijenta. Domen i licencni troškovi registruju se zasebno.",
       ctaLabel: "Odaberite plan",

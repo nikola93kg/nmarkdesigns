@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { HostingerOffer } from "@/components/ui/HostingerOffer";
 import { CtaButton } from "@/components/ui/CtaButton";
 import background from "@/components/ui/GridBackground.module.css";
+import { maintenanceGuideSlug } from "@/content/blog";
 import type { Dictionary } from "@/content/i18n/types";
 import { projects } from "@/content/projects";
 import type { ServiceDetailDefinition } from "@/content/services";
@@ -22,6 +23,9 @@ export function ServiceDetailPage({ service, locale, copy }: ServiceDetailPagePr
   const contactHref = `${localizedPath("contact", locale)}?service=${encodeURIComponent(service.key)}`;
   const pricingHref = `${localizedPath("pricing", locale)}#${service.pricingAnchor}`;
   const relatedProject = projects.find((project) => project.slug === service.relatedCaseStudySlug);
+  const budgetGuide = service.key === "maintenance"
+    ? { slug: maintenanceGuideSlug, label: copy.pricing.maintenance.guideAction }
+    : { slug: "koliko-kosta-izrada-web-sajta-u-srbiji-2026", label: copy.pricing.websiteDevelopment.guideAction };
 
   return (
     <div className="flex flex-col gap-16 md:gap-24 lg:gap-32">
@@ -84,12 +88,13 @@ export function ServiceDetailPage({ service, locale, copy }: ServiceDetailPagePr
                 {locale === "sr" ? "Pogledajte cenovnik" : "View pricing"}
               </Button>
             </div>
-            {(service.key === "websites" || service.key === "commerce") && (
+            {(service.key === "websites" || service.key === "commerce" || service.key === "maintenance") && (
               <Link
-                href={localizedBlogPostPath("koliko-kosta-izrada-web-sajta-u-srbiji-2026", locale)}
+                href={localizedBlogPostPath(budgetGuide.slug, locale)}
                 className="mt-4 inline-flex min-h-11 items-center gap-2 text-small font-semibold text-brand underline underline-offset-4 focus-visible:outline-accent"
               >
-                {copy.pricing.websiteDevelopment.guideAction}<ArrowUpRight size={16} aria-hidden="true" />
+                {budgetGuide.label}
+                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             )}
           </div>

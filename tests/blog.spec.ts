@@ -1,9 +1,59 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { getBlogPosts } from "@/content/blog";
+import { getBlogPosts, maintenanceGuideSlug } from "@/content/blog";
 import { blogLabels } from "@/content/blog-editorial";
+import { formatMoney, getCarePlanMarketPrice } from "@/content/pricing";
+import { serviceDefinitions } from "@/content/services";
+import { localizedBlogPostPath, localizedPath, localizedServicePath } from "@/lib/routes";
 
 for (const locale of ["sr", "en"] as const) {
+  const guide = localizedBlogPostPath(maintenanceGuideSlug, locale);
+  const basic = getCarePlanMarketPrice("basic-care", locale);
+  const hosting = getCarePlanMarketPrice("hosting", locale);
+  const annual = formatMoney(basic * 12 + hosting, locale);
+
+  test(`${locale} maintenance costs are discoverable without JavaScript`, async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    try {
+      const service = localizedServicePath(serviceDefinitions.maintenance.slugs[locale], locale);
+      const pricing = localizedPath("pricing", locale);
+      for (const path of [pricing, service]) {
+        await page.goto(path);
+        await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
+      }
+      await page.locator(`main a[href="${guide}"]`).click();
+      await expect(page.locator("main table")).toContainText(annual);
+      await expect(page.locator(`main article a[href="${service}"]`)).toBeVisible();
+      await expect(page.locator(`main article a[href="${pricing}#maintenance"]`).first()).toBeVisible();
+      await expect(page.locator(`main article a[href="${localizedPath("contact", locale)}"]`)).toBeVisible();
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${locale} calculator counts monthly fees twelve times and renewals once`, async ({ page }) => {
+    await page.goto(guide);
+    const calculator = page.locator("main fieldset");
+    const amounts = calculator.getByRole("textbox");
+    const total = calculator.locator("output");
+    await expect(total).toContainText(annual);
+    await expect(amounts.nth(0)).toHaveValue(String(basic));
+    await expect(amounts.nth(1)).toHaveValue(String(hosting));
+    await amounts.nth(0).fill("12,50");
+    await amounts.nth(1).clear();
+    await amounts.nth(2).fill("9.99");
+    await amounts.nth(3).fill("0,50");
+    await expect(total).toContainText(locale === "sr" ? "160,49 €" : "$160.49");
+    for (const invalid of ["-3", "10.345", "oops"]) {
+      await amounts.nth(1).fill(invalid);
+      await expect(amounts.nth(1)).toHaveAttribute("aria-invalid", "true");
+      await expect(total).not.toContainText(/\d+[.,]\d+/);
+    }
+    await calculator.getByRole("button").press("Enter");
+    await expect(total).toContainText(annual);
+    await expect(amounts.nth(2)).toHaveValue("");
+  });
+
   test(`${locale} blog guides, images, navigation and schema`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.goto(`/${locale}/blog/`);

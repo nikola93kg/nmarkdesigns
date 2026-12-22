@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HostingerOffer } from "@/components/ui/HostingerOffer";
 import background from "@/components/ui/GridBackground.module.css";
+import { maintenanceGuideSlug } from "@/content/blog";
 import type { Dictionary } from "@/content/i18n/types";
 import { hostingerPartner } from "@/content/partners";
 import {
@@ -330,6 +331,12 @@ export function PricingPage({ locale, copy }: PricingPageProps) {
             <p className="mt-2 text-small font-medium text-brand">
               {copy.maintenance.notice}
             </p>
+            <Link
+              href={localizedBlogPostPath(maintenanceGuideSlug, locale)}
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-brand underline underline-offset-4 hover:text-focus"
+            >
+              {copy.maintenance.guideAction}<ArrowUpRight aria-hidden="true" size={16} />
+            </Link>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">

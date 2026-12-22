@@ -1,10 +1,11 @@
 import "server-only";
+import { blogPosts } from "@/content/blog";
 import { getDictionary } from "@/content/i18n";
 import { privacyPublication } from "@/content/privacy";
 import { homepageProjects } from "@/content/projects";
 import { site } from "@/content/site";
 import { locales, type Locale } from "@/lib/i18n";
-import { localizedPath, localizedProjectPath } from "@/lib/routes";
+import { localizedBlogPostPath, localizedPath, localizedProjectPath } from "@/lib/routes";
 
 const keyPages = ["home", "services", "pricing", "portfolio", "blog", "about", "contact", "terms", "privacy"] as const;
 const languageNames = { sr: "Srpski", en: "English" } as const;
@@ -14,12 +15,17 @@ const markdownLink = (label: string, href: string) => `[${label}](${href})`;
 
 export async function discoverPages(locale: Locale) {
   const { navigation } = await getDictionary(locale);
-  return keyPages
+  const pages = keyPages
     .filter((route) => route !== "privacy" || privacyPublication.approved)
     .map((route) => ({
       label: navigation[route],
       url: url(localizedPath(route, locale)),
     }));
+  const featured = blogPosts[0];
+  if (featured) {
+    pages.push({ label: featured.title[locale], url: url(localizedBlogPostPath(featured.slug, locale)) });
+  }
+  return pages;
 }
 
 export async function llmsIndex() {

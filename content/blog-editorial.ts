@@ -11,6 +11,7 @@ import { redesignSigns2026 } from "@/content/blog-redesign-signs-2026";
 import { aiBusinessCheck2026 } from "@/content/blog-ai-business-check-2026";
 import { vibeCodingProduction2026 } from "@/content/blog-vibe-coding-produkcija-2026";
 import { instagramTiktokVsWebsite2027 } from "@/content/blog-instagram-tiktok-vs-sajt-2027";
+import { websiteMaintenanceCost } from "@/content/blog-maintenance-cost";
 
 export interface Editorial {
   image: string;
@@ -94,6 +95,7 @@ export const blogLabels = {
 } as const;
 
 export const blogEditorial: Record<string, Editorial> = {
+  "website-maintenance-cost": websiteMaintenanceCost,
   "instagram-tiktok-vs-sajt-2027": instagramTiktokVsWebsite2027,
   "vibe-coding-produkcija-2026": vibeCodingProduction2026,
   "ai-business-check-2026": aiBusinessCheck2026,

@@ -221,6 +221,7 @@ export interface Dictionary {
     };
     maintenance: SectionCopy & {
       notice: string;
+      guideAction: string;
       ctaLabel: string;
       servicesLinkLabel?: string;
       plans: Record<

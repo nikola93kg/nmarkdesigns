@@ -10,6 +10,7 @@ export interface BlogSection {
 }
 
 export type BlogBlock =
+  | { type: "maintenanceCalculator" }
   | {
       type: "table";
       caption?: string;
@@ -145,7 +146,30 @@ export interface LocalizedBlogPost {
   sections: readonly BlogSection[];
 }
 
+export const maintenanceGuideSlug = "koliko-kosta-odrzavanje-sajta";
+
 export const blogPosts: readonly BlogPost[] = [
+  {
+    id: "website-maintenance-cost",
+    slug: maintenanceGuideSlug,
+    publishedOn: "2026-12-22",
+    title: {
+      sr: "Koliko košta održavanje sajta? Izračunajte trošak za 12 meseci",
+      en: "How Much Does Website Maintenance Cost? Plan Your Next 12 Months",
+    },
+    seoTitle: {
+      sr: "Održavanje sajta – cena i godišnji kalkulator",
+      en: "Website Maintenance Cost Calculator & Guide",
+    },
+    description: {
+      sr: "Koliko mesečno košta održavanje sajta u Srbiji? Uporedite planove i izračunajte godišnji trošak održavanja, hostinga, domena i licenci.",
+      en: "Compare monthly website maintenance plans for US small businesses. Use the calculator to budget for a year of support, hosting, domain renewals and licenses.",
+    },
+    excerpt: {
+      sr: "Već plaćate hosting. Šta onda dobijate za mesečno održavanje? Pogledajte dva primera i unesite svoje iznose u kalkulator za narednih 12 meseci.",
+      en: "You already pay for hosting. What does a monthly maintenance fee cover? Compare two examples, then use your own renewal prices to work out a year of costs.",
+    },
+  },
   {
     id: "instagram-tiktok-vs-sajt-2027",
     slug: "sajt-vs-instagram-tiktok-ai-pretraga-2027",
@@ -489,6 +513,8 @@ export function getBlogPost(locale: Locale, slug: string): LocalizedBlogPost | n
 
 function blockText(block: BlogBlock): readonly string[] {
   switch (block.type) {
+    case "maintenanceCalculator":
+      return [];
     case "table":
       return [block.caption ?? "", ...block.columns, ...block.rows.flat()];
     case "subsections":

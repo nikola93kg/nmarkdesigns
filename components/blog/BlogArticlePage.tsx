@@ -12,6 +12,7 @@ import { localeSettings, type Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/routes";
 import { BlogCard } from "./BlogCard";
 import { BlogShare } from "./BlogShare";
+import { MaintenanceCalculator } from "./MaintenanceCalculator";
 import styles from "./Blog.module.css";
 
 export function BlogArticlePage({ post, copy, locale, url }: { post: LocalizedBlogPost; copy: Dictionary["blog"]; locale: Locale; url: string }) {
@@ -86,6 +87,8 @@ export function BlogArticlePage({ post, copy, locale, url }: { post: LocalizedBl
 
 function BlogBlockRenderer({ block, locale }: { block: BlogBlock; locale: Locale }) {
   switch (block.type) {
+    case "maintenanceCalculator":
+      return <MaintenanceCalculator locale={locale} />;
     case "table":
       return (
         <figure className={styles.responsiveTable}>

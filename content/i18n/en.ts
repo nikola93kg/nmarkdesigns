@@ -588,6 +588,7 @@ const en = {
     maintenance: {
       eyebrow: "Ongoing Support",
       title: "Hosting and Technical Website Maintenance",
+      guideAction: "Calculate your annual website maintenance cost",
       description: "Hosting provides server resources and basic website availability. Maintenance covers updates, security checks, and backup verification where supported. Work and response scope depend on the selected plan and agreement.",
       notice: "Maintenance services are optional and separately agreed. Domain registration and third-party software licenses are separate.",
       ctaLabel: "Choose plan",

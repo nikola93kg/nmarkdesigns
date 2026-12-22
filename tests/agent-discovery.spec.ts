@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { consentCopy } from "@/content/consent";
+import { blogPosts } from "@/content/blog";
+import { localizedBlogPostPath } from "@/lib/routes";
 
 test("production robots declares Content Signals and previews block crawling", async ({ request }) => {
   const production = await request.get("/robots.txt", { headers: { Host: "nmarkdesigns.com" } });
@@ -41,6 +43,7 @@ test("llms.txt links to real public documents in both languages", async ({ reque
     .map(([, href]) => new URL(href).pathname);
   expect(links).toEqual(expect.arrayContaining([
     "/sr/index.md", "/en/index.md", "/sr/kontakt/", "/en/contact/", "/sr/o-nama/", "/en/about/",
+    localizedBlogPostPath(blogPosts[0].slug, "sr"), localizedBlogPostPath(blogPosts[0].slug, "en"),
     "/sr/uslovi-koriscenja/", "/en/terms-of-use/", "/llms-full.txt",
   ]));
   for (const path of links) expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
